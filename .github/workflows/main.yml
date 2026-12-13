@@ -1,0 +1,27 @@
+name: Build Pumpkin WASM Plugin
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust & wasm32-wasip2 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip2
+
+      - name: Build WASM plugin
+        run: cargo build --release --target wasm32-wasip2
+
+      - name: Upload utility.wasm artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: utility-wasm
+          path: target/wasm32-wasip2/release/utility.wasm
